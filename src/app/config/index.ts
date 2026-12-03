@@ -17,8 +17,10 @@ export default {
   port: process.env.PORT || 5000,
 
   // ==================== Database Configuration ====================
-  // ডাটাবেস কনফিগারেশন (MongoDB)
-  database_url: process.env.DATABASE_URL || 'mongodb://localhost:27017/hiictpark',
+  // ডাটাবেস কনফিগারেশন
+  // DATABASE_URL "mongodb..." হলে MongoDB, না থাকলে হোস্টিং এর ভেতরের SQLite ফাইল (LOCAL_DB_PATH)
+  database_url: process.env.DATABASE_URL || '',
+  local_db_path: process.env.LOCAL_DB_PATH || path.join(process.cwd(), 'data', 'techlight.db'),
 
   // ==================== JWT Configuration ====================
   // JWT টোকেন কনফিগারেশন (Authentication)
