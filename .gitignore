@@ -3,3 +3,6 @@ dist
 .env
 .vercel
 .env*.local
+
+# Local SQLite database (live data, never commit)
+data/

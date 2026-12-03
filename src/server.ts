@@ -6,6 +6,10 @@
 import mongoose from 'mongoose';
 import app from './app';
 import config from './app/config';
+import { connectLocalDb } from './app/db/localDb';
+
+// DATABASE_URL না দিলে (বা mongodb ছাড়া অন্য কিছু হলে) লোকাল SQLite ফাইল ব্যবহার হবে
+const useLocalDb = !/^mongodb(\+srv)?:\/\//.test(config.database_url);
 
 // ==================== Process Safety (serverless aware) ====================
 const isProduction = process.env.NODE_ENV === 'production';
@@ -44,6 +48,13 @@ if (!global.mongooseCache) {
 
 export async function connectDB(): Promise<typeof mongoose> {
   if (cached.conn) {
+    return cached.conn;
+  }
+
+  if (useLocalDb) {
+    connectLocalDb(config.local_db_path);
+    console.log(`✅ Local database ready: ${config.local_db_path}`);
+    cached.conn = mongoose;
     return cached.conn;
   }
 
